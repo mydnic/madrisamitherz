@@ -81,6 +81,12 @@ body {
   @apply h-[52px] w-full rounded-[10px] border border-field bg-white px-4 font-ui text-base text-ink placeholder:text-taupe focus:border-orange-btn focus:outline-none;
 }
 
+/* Markdown from textareas (e.g. Aktuell) */
+.rich {
+  p + p, p + ul, ul + p { @apply mt-4; }
+  ul { @apply list-disc space-y-1.5 pl-6 marker:text-orange; }
+}
+
 /* Impressum / Datenschutz rich text */
 .legal {
   h2 { @apply heading mb-6; }

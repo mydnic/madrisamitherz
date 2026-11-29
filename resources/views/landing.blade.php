@@ -98,7 +98,7 @@
         <section id="aktuell" class="container-x py-16 lg:pt-[178px] lg:pb-[150px]">
             <p class="eyebrow">{{ ml_setting('activities.eyebrow') }}</p>
             <h2 class="heading mt-2.5 lg:mt-0">{{ ml_setting('activities.title') }}</h2>
-            <p class="lead mt-2.5 lg:mt-1 lg:max-w-[463px]">{{ ml_setting('activities.text') }}</p>
+            <div class="lead rich mt-2.5 lg:mt-1 lg:max-w-[720px]">{!! Str::markdown(ml_setting('activities.text', ''), ['html_input' => 'escape', 'allow_unsafe_links' => false]) !!}</div>
             <div class="mt-8 grid gap-9 md:grid-cols-3 lg:mt-[13px] lg:gap-[36px]">
                 @foreach (ml_setting('activities.items', []) as $item)
                     <div>
@@ -189,7 +189,7 @@
         <section id="ueber-uns" class="bg-cream-btn py-16 lg:bg-cream lg:pt-[74px] lg:pb-[85px]">
             <div class="container-x">
                 <div class="flex flex-col gap-6 lg:flex-row lg:justify-between">
-                    <img src="{{ asset('images/logo-big.webp') }}" alt="Madrisa mit Herz Stiftung" width="232" height="220" loading="lazy" class="mx-auto w-[220px] lg:order-2 lg:mx-0 lg:w-[232px]">
+                    <img src="{{ asset('images/logo-big.webp') }}" alt="Madrisa mit Herz Stiftung" width="232" height="220" loading="lazy" class="mx-auto h-auto w-[220px] shrink-0 self-center lg:order-2 lg:mx-0 lg:w-[232px] lg:self-start">
                     <div class="lg:order-1">
                         <p class="eyebrow">{{ ml_setting('about.eyebrow') }}</p>
                         <h2 class="heading mt-2.5 lg:mt-0 lg:max-w-[589px]">{{ ml_setting('about.title') }}</h2>
