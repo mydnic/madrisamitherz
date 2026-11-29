@@ -193,7 +193,7 @@
                     <div class="lg:order-1">
                         <p class="eyebrow">{{ ml_setting('about.eyebrow') }}</p>
                         <h2 class="heading mt-2.5 lg:mt-0 lg:max-w-[589px]">{{ ml_setting('about.title') }}</h2>
-                        <p class="lead mt-2.5 lg:mt-1.5 lg:max-w-[546px]">{{ ml_setting('about.text') }}</p>
+                        <div class="lead rich mt-2.5 lg:mt-1.5 lg:max-w-[546px]">{!! Str::markdown(ml_setting('about.text', ''), ['html_input' => 'escape', 'allow_unsafe_links' => false]) !!}</div>
                     </div>
                 </div>
                 <div class="mt-8 grid gap-9 sm:grid-cols-2 lg:mt-[10px] lg:grid-cols-4 lg:gap-5">
