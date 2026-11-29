@@ -47,6 +47,9 @@
                 <div>
                     <p class="eyebrow">{{ ml_setting('gift.eyebrow') }}</p>
                     <h2 class="heading mt-2.5 lg:mt-1 lg:max-w-[589px]">{{ ml_setting('gift.title') }}</h2>
+                    @if (ml_setting('gift.text'))
+                        <div class="lead rich mt-2.5 lg:max-w-[546px]">{!! md(ml_setting('gift.text')) !!}</div>
+                    @endif
                     <img src="{{ img_url(ml_setting('gift.image'), 'polaroid-gift.webp') }}" alt="" width="350" height="333" loading="lazy" class="mx-auto mt-6 w-full max-w-[350px] lg:hidden">
                     <div class="mt-6 grid gap-3.5 sm:grid-cols-2 lg:mt-[54px] lg:max-w-[550px] lg:gap-2.5">
                         @foreach (ml_setting('gift.tiers', []) as $tier)
@@ -134,6 +137,9 @@
             <div class="container-x">
                 <p class="eyebrow">{{ ml_setting('stories.eyebrow') }}</p>
                 <h2 class="heading mt-2.5 lg:mt-0">{{ ml_setting('stories.title') }}</h2>
+                @if (ml_setting('stories.text'))
+                    <div class="lead rich mt-2.5 lg:max-w-[546px]">{!! md(ml_setting('stories.text')) !!}</div>
+                @endif
             </div>
 
             <div x-data="{ playing: false }" class="relative mx-5 mt-6 aspect-[350/220] overflow-hidden rounded-[18px] bg-orange sm:mx-10 lg:mx-0 lg:mt-[26px] lg:aspect-[1280/572] lg:rounded-none">
@@ -169,6 +175,9 @@
             <div class="container-x">
                 <p class="eyebrow">{{ ml_setting('projects.eyebrow') }}</p>
                 <h2 class="heading mt-2.5 lg:mt-0 lg:max-w-[443px]">{{ ml_setting('projects.title') }}</h2>
+                @if (ml_setting('projects.text'))
+                    <div class="lead rich mt-2.5 lg:max-w-[546px]">{!! md(ml_setting('projects.text')) !!}</div>
+                @endif
             </div>
             <ul class="mx-auto mt-6 grid max-w-[1280px] grid-cols-2 gap-x-3.5 gap-y-6 px-5 sm:px-10 md:grid-cols-4 lg:mt-[10px] lg:gap-x-[27px] lg:px-[119px]">
                 @foreach (ml_setting('projects.items', []) as $project)
@@ -238,6 +247,9 @@
         <section class="container-x pb-16 lg:pt-[73px] lg:pb-[45px]">
             <p class="eyebrow">{{ ml_setting('network.eyebrow') }}</p>
             <h2 class="heading mt-2.5 lg:mt-0">{{ ml_setting('network.title') }}</h2>
+            @if (ml_setting('network.text'))
+                <div class="lead rich mt-2.5 lg:max-w-[546px]">{!! md(ml_setting('network.text')) !!}</div>
+            @endif
             <div class="mt-6 grid gap-6 lg:mt-[32px] lg:grid-cols-[380px_1fr] lg:gap-[42px]">
                 @if ($networkImage = ml_setting('network.image'))
                     <img src="{{ Storage::disk('public')->url($networkImage) }}" alt="{{ ml_setting('network.image_title') }}" loading="lazy" class="photo aspect-[350/440] w-full lg:aspect-[380/505]">

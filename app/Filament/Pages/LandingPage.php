@@ -100,11 +100,11 @@ class LandingPage extends BaseSettings
         $icon = fn () => Select::make('icon')->options(SiteContent::ICONS)->required();
         // Bold + lists toolbar, so the client can format without knowing Markdown.
         $md = fn (string $name) => MarkdownEditor::make($name)->toolbarButtons([['bold', 'italic', 'link'], ['bulletList', 'orderedList'], ['undo', 'redo']]);
-        $section = fn (string $prefix, bool $text = true) => array_filter([
+        $section = fn (string $prefix) => [
             TextInput::make($key("{$prefix}.eyebrow")),
             TextInput::make($key("{$prefix}.title")),
-            $text ? $md($key("{$prefix}.text")) : null,
-        ]);
+            $md($key("{$prefix}.text")),
+        ];
 
         return [
             Tabs\Tab::make('Meta, Header & Footer')
@@ -141,7 +141,7 @@ class LandingPage extends BaseSettings
 
             Tabs\Tab::make('Spenden')
                 ->schema([
-                    ...$section('gift', false),
+                    ...$section('gift'),
                     $image($key('gift.image'), 'gift')->helperText('Polaroid (transparentes PNG/WebP).'),
                     TextInput::make($key('gift.winter_label')),
                     TextInput::make($key('gift.summer_label')),
@@ -184,7 +184,7 @@ class LandingPage extends BaseSettings
 
             Tabs\Tab::make('Geschichten')
                 ->schema([
-                    ...$section('stories', false),
+                    ...$section('stories'),
                     $image($key('stories.poster'), 'stories')->label('Video-Titelbild'),
                     Radio::make($key('stories.video_type'))
                         ->label('Video')
@@ -217,7 +217,7 @@ class LandingPage extends BaseSettings
 
             Tabs\Tab::make('Projekte')
                 ->schema([
-                    ...$section('projects', false),
+                    ...$section('projects'),
                     TextInput::make($key('projects.cta_label'))->label('Button'),
                     TextInput::make($key('projects.cta_url'))->label('Button-Link')->url()->helperText('Leer lassen, um den Button auszublenden.'),
                     Repeater::make($key('projects.items'))
@@ -258,7 +258,7 @@ class LandingPage extends BaseSettings
 
             Tabs\Tab::make('Netzwerk')
                 ->schema([
-                    ...$section('network', false),
+                    ...$section('network'),
                     $image($key('network.image'), 'network')->label('Bild «Wir sind Madrisa»'),
                     TextInput::make($key('network.image_title'))->label('Platzhalter-Titel')->helperText('Nur sichtbar, solange kein Bild hochgeladen ist.'),
                     TextInput::make($key('network.image_caption'))->label('Platzhalter-Text'),
@@ -273,6 +273,10 @@ class LandingPage extends BaseSettings
                         ->collapsible()
                         ->reorderable()
                         ->columns(2),
+                ]),
+
+            Tabs\Tab::make('Gemeinsam')
+                ->schema([
                     ...$section('together'),
                     TextInput::make($key('together.cta_primary'))->label('Orange button'),
                     TextInput::make($key('together.cta_secondary'))->label('White button'),
