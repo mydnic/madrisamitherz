@@ -83,8 +83,12 @@ body {
 
 /* Markdown from textareas (e.g. Aktuell) */
 .rich {
-  p + p, p + ul, ul + p { @apply mt-4; }
-  ul { @apply list-disc space-y-1.5 pl-6 marker:text-orange; }
+  > * + * { @apply mt-4; }
+  ul, ol { @apply space-y-1.5 pl-6 marker:text-orange; }
+  ul { @apply list-disc; }
+  ol { @apply list-decimal; }
+  strong { @apply font-bold; }
+  a { @apply text-orange underline; }
 }
 
 /* Impressum / Datenschutz rich text */

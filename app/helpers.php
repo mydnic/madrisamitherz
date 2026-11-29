@@ -94,3 +94,15 @@ if (! function_exists('raisenow_url')) {
         return $url.(str_contains($url, '?') ? '&' : '?').'lng='.app()->getLocale();
     }
 }
+
+if (! function_exists('md')) {
+    /** Client-written Markdown (bold, lists) to safe HTML; single line breaks are kept. */
+    function md(?string $text): string
+    {
+        return \Illuminate\Support\Str::markdown((string) $text, [
+            'html_input' => 'escape',
+            'allow_unsafe_links' => false,
+            'renderer' => ['soft_break' => "<br>\n"],
+        ]);
+    }
+}

@@ -27,7 +27,7 @@
             <div class="container-x flex flex-col gap-7 py-10 lg:min-h-[766px] lg:flex-row lg:items-center lg:gap-0 lg:py-0 xl:pl-[119px]">
                 <div class="order-2 lg:order-1 lg:max-w-[537px]">
                     <h1 class="font-ui text-[34px] leading-[1.1] font-bold tracking-[-0.02em] lg:font-sans lg:text-[45px] lg:leading-[1.2] lg:tracking-normal">{{ ml_setting('hero.title') }}</h1>
-                    <p class="mt-5 font-ui text-lg leading-normal lg:mt-4 lg:max-w-[480px] lg:font-sans lg:text-xl lg:leading-[1.2]">{{ ml_setting('hero.text') }}</p>
+                    <div class="mt-5 font-ui text-lg leading-normal lg:mt-4 lg:max-w-[480px] lg:font-sans lg:text-xl lg:leading-[1.2] rich">{!! md(ml_setting('hero.text')) !!}</div>
                     <div class="mt-5 flex flex-wrap gap-3 lg:mt-[70px] lg:gap-[23px]">
                         <a href="#spenden" class="btn btn-primary lg:w-[186px]">
                             <img src="{{ asset('images/heart.svg') }}" alt="" width="17" height="15">
@@ -98,7 +98,7 @@
         <section id="aktuell" class="container-x py-16 lg:pt-[178px] lg:pb-[150px]">
             <p class="eyebrow">{{ ml_setting('activities.eyebrow') }}</p>
             <h2 class="heading mt-2.5 lg:mt-0">{{ ml_setting('activities.title') }}</h2>
-            <div class="lead rich mt-2.5 lg:mt-1 lg:max-w-[720px]">{!! Str::markdown(ml_setting('activities.text', ''), ['html_input' => 'escape', 'allow_unsafe_links' => false]) !!}</div>
+            <div class="lead rich mt-2.5 lg:mt-1 lg:max-w-[720px]">{!! md(ml_setting('activities.text')) !!}</div>
             <div class="mt-8 grid gap-9 md:grid-cols-3 lg:mt-[13px] lg:gap-[36px]">
                 @foreach (ml_setting('activities.items', []) as $item)
                     <div>
@@ -117,7 +117,7 @@
                     <p class="eyebrow">{{ ml_setting('impact.eyebrow') }}</p>
                     <h2 class="heading mt-2.5 lg:mt-0 lg:max-w-[278px]">{{ ml_setting('impact.title') }}</h2>
                 </div>
-                <p class="lead lg:pt-11">{{ ml_setting('impact.text') }}</p>
+                <div class="lead lg:pt-11 rich">{!! md(ml_setting('impact.text')) !!}</div>
             </div>
             <dl class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 lg:mt-[100px] lg:max-w-[1028px]">
                 @foreach (ml_setting('impact.stats', []) as $stat)
@@ -193,7 +193,7 @@
                     <div class="lg:order-1">
                         <p class="eyebrow">{{ ml_setting('about.eyebrow') }}</p>
                         <h2 class="heading mt-2.5 lg:mt-0 lg:max-w-[589px]">{{ ml_setting('about.title') }}</h2>
-                        <div class="lead rich mt-2.5 lg:mt-1.5 lg:max-w-[546px]">{!! Str::markdown(ml_setting('about.text', ''), ['html_input' => 'escape', 'allow_unsafe_links' => false]) !!}</div>
+                        <div class="lead rich mt-2.5 lg:mt-1.5 lg:max-w-[546px]">{!! md(ml_setting('about.text')) !!}</div>
                     </div>
                 </div>
                 <div class="mt-8 grid gap-9 sm:grid-cols-2 lg:mt-[10px] lg:grid-cols-4 lg:gap-5">
@@ -278,7 +278,7 @@
             <div class="container-x">
                 <p class="eyebrow">{{ ml_setting('together.eyebrow') }}</p>
                 <h2 class="heading mt-2.5 lg:mt-0 lg:max-w-[526px]">{{ ml_setting('together.title') }}</h2>
-                <p class="lead mt-6 lg:mt-1.5 lg:max-w-[546px]">{{ ml_setting('together.text') }}</p>
+                <div class="lead mt-6 lg:mt-1.5 lg:max-w-[546px] rich">{!! md(ml_setting('together.text')) !!}</div>
                 <div class="mt-6 flex flex-wrap gap-3 lg:mt-[10px] lg:gap-[27px]">
                     <a href="#spenden" class="btn btn-primary lg:w-[167px]">
                         <img src="{{ asset('images/heart.svg') }}" alt="" width="17" height="15">
@@ -301,7 +301,7 @@
                                 <img src="{{ asset('images/icons/plus.svg') }}" alt="" class="size-8 shrink-0 group-open:hidden lg:size-9">
                                 <img src="{{ asset('images/icons/minus.svg') }}" alt="" class="hidden size-8 shrink-0 group-open:block lg:size-9">
                             </summary>
-                            <p class="mt-2.5 font-ui text-base leading-normal text-brown lg:pr-[70px] lg:font-sans lg:text-[19px] lg:leading-normal">{!! nl2br(e($faq['answer'])) !!}</p>
+                            <div class="rich mt-2.5 font-ui text-base leading-normal text-brown lg:pr-[70px] lg:font-sans lg:text-[19px] lg:leading-normal">{!! md($faq['answer']) !!}</div>
                         </details>
                     @endforeach
                 </div>
@@ -314,7 +314,7 @@
                 <div class="lg:w-[320px] lg:shrink-0">
                     <p class="eyebrow lg:font-ui lg:tracking-[0.04em]">{{ ml_setting('contact.eyebrow') }}</p>
                     <h2 class="heading mt-2.5 lg:mt-3 lg:leading-[1.05]">{{ ml_setting('contact.title') }}</h2>
-                    <p class="lead mt-2.5 lg:mt-3 lg:text-[19px] lg:leading-normal">{{ ml_setting('contact.text') }}</p>
+                    <div class="lead mt-2.5 lg:mt-3 lg:text-[19px] lg:leading-normal rich">{!! md(ml_setting('contact.text')) !!}</div>
                 </div>
 
                 <div class="flex-1 rounded-[20px] bg-cream-btn p-5 lg:max-w-[635px] lg:rounded-[17px] lg:p-9">

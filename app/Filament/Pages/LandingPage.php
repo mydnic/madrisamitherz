@@ -6,6 +6,7 @@ use App\Support\SiteContent;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -97,10 +98,12 @@ class LandingPage extends BaseSettings
         $key = fn (string $name): string => $locale . '.' . $name;
         $image = fn (string $name, string $dir) => FileUpload::make($name)->image()->disk('public')->directory($dir);
         $icon = fn () => Select::make('icon')->options(SiteContent::ICONS)->required();
+        // Bold + lists toolbar, so the client can format without knowing Markdown.
+        $md = fn (string $name) => MarkdownEditor::make($name)->toolbarButtons([['bold', 'italic', 'link'], ['bulletList', 'orderedList'], ['undo', 'redo']]);
         $section = fn (string $prefix, bool $text = true) => array_filter([
             TextInput::make($key("{$prefix}.eyebrow")),
             TextInput::make($key("{$prefix}.title")),
-            $text ? Textarea::make($key("{$prefix}.text"))->rows(3) : null,
+            $text ? $md($key("{$prefix}.text")) : null,
         ]);
 
         return [
@@ -130,7 +133,7 @@ class LandingPage extends BaseSettings
             Tabs\Tab::make('Hero')
                 ->schema([
                     Textarea::make($key('hero.title'))->rows(2),
-                    Textarea::make($key('hero.text'))->rows(3),
+                    $md($key('hero.text')),
                     TextInput::make($key('hero.cta_primary'))->label('Orange button'),
                     TextInput::make($key('hero.cta_secondary'))->label('White button'),
                     $image($key('hero.image'), 'hero')->helperText('Herz-Collage (transparentes PNG/WebP).'),
@@ -279,7 +282,7 @@ class LandingPage extends BaseSettings
                 ->schema([
                     TextInput::make($key('faq.title')),
                     Repeater::make($key('faq.items'))
-                        ->schema([TextInput::make('question')->required(), Textarea::make('answer')->rows(3)->required()])
+                        ->schema([TextInput::make('question')->required(), $md('answer')->required()])
                         ->itemLabel(fn (array $state): ?string => $state['question'] ?? null)
                         ->collapsible()
                         ->reorderable(),
