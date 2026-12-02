@@ -78,9 +78,6 @@
             <div class="container-x relative text-center">
                 <p class="eyebrow text-white">{{ ml_setting('donation.eyebrow') }}</p>
                 <h2 class="heading mx-auto mt-2.5 max-w-[589px] text-white lg:mt-1">{{ ml_setting('donation.title') }}</h2>
-                @if (ml_setting('donation.text'))
-                    <div class="rich mx-auto mt-4 max-w-[589px] font-ui text-lg leading-normal text-white">{!! md(ml_setting('donation.text')) !!}</div>
-                @endif
 
                 <div class="mx-auto mt-6 max-w-[620px] rounded-[20px] bg-white p-5 text-left text-brown lg:mt-[78px] lg:rounded-[17px] lg:p-6">
                     @if ($raisenow)
@@ -310,12 +307,7 @@
         {{-- FAQ --}}
         <section id="faq" class="bg-cream-btn py-16 lg:py-[100px]">
             <div class="container-x flex flex-col gap-6 lg:flex-row lg:gap-[60px]">
-                <div @class(['lg:shrink-0', ml_setting('faq.text') ? 'lg:w-[300px]' : 'lg:w-[150px]'])>
-                    <h2 class="heading">{{ ml_setting('faq.title') }}</h2>
-                    @if (ml_setting('faq.text'))
-                        <div class="lead rich mt-2.5">{!! md(ml_setting('faq.text')) !!}</div>
-                    @endif
-                </div>
+                <h2 class="heading lg:w-[150px] lg:shrink-0">{{ ml_setting('faq.title') }}</h2>
                 <div class="flex-1 lg:max-w-[805px]">
                     @foreach (ml_setting('faq.items', []) as $faq)
                         <details class="group border-b border-line py-5 lg:py-[22px]" @if ($loop->first) open @endif>

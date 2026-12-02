@@ -86,6 +86,20 @@ class ExampleTest extends TestCase
         $this->assertCount(1, setting('de.faq.items'));
     }
 
+    public function test_spenden_texts_saved_in_admin_show_on_page(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        Livewire::test(LandingPage::class)
+            ->set('data.de.gift.eyebrow', 'EYEBROW-X')
+            ->set('data.de.gift.title', 'TITLE-X')
+            ->set('data.de.gift.text', 'Intro **fett**')
+            ->call('save')
+            ->assertHasNoErrors();
+
+        $this->get('/')->assertSee('EYEBROW-X')->assertSee('TITLE-X')->assertSee('<strong>fett</strong>', false);
+    }
+
     public function test_admin_pages_render(): void
     {
         $this->actingAs(User::factory()->create());
