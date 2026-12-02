@@ -158,6 +158,7 @@ class LandingPage extends BaseSettings
                         ->columns(3),
                     TextInput::make($key('donation.eyebrow')),
                     TextInput::make($key('donation.title')),
+                    $md($key('donation.text'))->label('Einleitungstext Spendenformular'),
                     Textarea::make($key('donation.unavailable_text'))
                         ->rows(2)
                         ->helperText('Wird angezeigt, solange das Spendenformular nicht öffentlich ist.'),
@@ -168,7 +169,7 @@ class LandingPage extends BaseSettings
                 ->schema([
                     ...$section('activities'),
                     Repeater::make($key('activities.items'))
-                        ->schema([$image('image', 'activities'), $icon(), Textarea::make('text')->rows(2)->required()])
+                        ->schema([$image('image', 'activities'), $icon(), $md('text')->required()])
                         ->reorderable()
                         ->columns(3),
                 ]),
@@ -233,7 +234,7 @@ class LandingPage extends BaseSettings
                     ...$section('about'),
                     Repeater::make($key('about.purposes'))
                         ->label('Zweck')
-                        ->schema([$image('image', 'about'), $icon(), Textarea::make('text')->rows(2)->required()])
+                        ->schema([$image('image', 'about'), $icon(), $md('text')->required()])
                         ->reorderable()
                         ->columns(3),
                     TextInput::make($key('about.nonprofit'))->label('Hinweis gemeinnützig'),
@@ -242,11 +243,12 @@ class LandingPage extends BaseSettings
             Tabs\Tab::make('Stiftungsrat')
                 ->schema([
                     TextInput::make($key('board.title')),
+                    $md($key('board.text'))->label('Einleitungstext'),
                     Repeater::make($key('board.members'))
                         ->schema([
                             TextInput::make('name')->required(),
                             TextInput::make('role')->required(),
-                            Textarea::make('description')->rows(2),
+                            $md('description')->columnSpanFull(),
                             TextInput::make('statement'),
                             $image('photo', 'board')->helperText('Ohne Foto wird ein Platzhalter gezeigt.'),
                         ])
@@ -285,6 +287,7 @@ class LandingPage extends BaseSettings
             Tabs\Tab::make('FAQ')
                 ->schema([
                     TextInput::make($key('faq.title')),
+                    $md($key('faq.text'))->label('Einleitungstext'),
                     Repeater::make($key('faq.items'))
                         ->schema([TextInput::make('question')->required(), $md('answer')->required()])
                         ->itemLabel(fn (array $state): ?string => $state['question'] ?? null)

@@ -84,7 +84,8 @@ body {
 /* Markdown from textareas (e.g. Aktuell) */
 .rich {
   > * + * { @apply mt-4; }
-  ul, ol { @apply space-y-1.5 pl-6 marker:text-orange; }
+  ul, ol { @apply space-y-2.5 pl-6 marker:text-orange; }
+  li > p + p { @apply mt-2; }
   ul { @apply list-disc; }
   ol { @apply list-decimal; }
   strong { @apply font-bold; }

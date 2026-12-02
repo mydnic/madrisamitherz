@@ -78,6 +78,9 @@
             <div class="container-x relative text-center">
                 <p class="eyebrow text-white">{{ ml_setting('donation.eyebrow') }}</p>
                 <h2 class="heading mx-auto mt-2.5 max-w-[589px] text-white lg:mt-1">{{ ml_setting('donation.title') }}</h2>
+                @if (ml_setting('donation.text'))
+                    <div class="rich mx-auto mt-4 max-w-[589px] font-ui text-lg leading-normal text-white">{!! md(ml_setting('donation.text')) !!}</div>
+                @endif
 
                 <div class="mx-auto mt-6 max-w-[620px] rounded-[20px] bg-white p-5 text-left text-brown lg:mt-[78px] lg:rounded-[17px] lg:p-6">
                     @if ($raisenow)
@@ -107,7 +110,7 @@
                     <div>
                         <img src="{{ img_url($item['image'] ?? null, 'activity-website.webp') }}" alt="" loading="lazy" class="photo aspect-[350/240] w-full lg:aspect-[303/298]">
                         <span class="icon-badge mt-3.5 lg:mt-[22px]"><img src="{{ $icon($item['icon'] ?? null) }}" alt="" class="size-6 lg:size-[17px]"></span>
-                        <p class="mt-3.5 font-ui text-[17px] leading-normal text-brown lg:mt-2.5 lg:font-sans lg:text-base lg:leading-[1.35]">{{ $item['text'] }}</p>
+                        <div class="rich mt-3.5 font-ui text-[17px] leading-normal text-brown lg:mt-2.5 lg:font-sans lg:text-base lg:leading-[1.35]">{!! md($item['text']) !!}</div>
                     </div>
                 @endforeach
             </div>
@@ -210,7 +213,7 @@
                         <div>
                             <img src="{{ img_url($purpose['image'] ?? null, 'purpose-infrastruktur.webp') }}" alt="" loading="lazy" class="photo aspect-[350/240] w-full lg:aspect-[237/235]">
                             <span class="icon-badge mt-3.5 lg:mt-[22px]"><img src="{{ $icon($purpose['icon'] ?? null) }}" alt="" class="size-6 lg:size-[17px]"></span>
-                            <p class="mt-3.5 font-ui text-[17px] leading-normal text-brown lg:mt-2.5 lg:font-sans lg:text-base lg:leading-[1.35]">{{ $purpose['text'] }}</p>
+                            <div class="rich mt-3.5 font-ui text-[17px] leading-normal text-brown lg:mt-2.5 lg:font-sans lg:text-base lg:leading-[1.35]">{!! md($purpose['text']) !!}</div>
                         </div>
                     @endforeach
                 </div>
@@ -224,6 +227,9 @@
         {{-- Board --}}
         <section class="container-x py-16 lg:pt-[151px] lg:pb-[72px]">
             <h2 class="heading lg:max-w-[589px]">{{ ml_setting('board.title') }}</h2>
+            @if (ml_setting('board.text'))
+                <div class="lead rich mt-2.5 lg:max-w-[720px]">{!! md(ml_setting('board.text')) !!}</div>
+            @endif
             <div class="mt-6 grid gap-5 md:grid-cols-2 lg:mt-[81px] lg:gap-[15px]">
                 @foreach (ml_setting('board.members', []) as $member)
                     <article class="card flex flex-col overflow-hidden lg:flex-row lg:rounded-[13px]">
@@ -232,7 +238,7 @@
                             <h3 class="text-2xl leading-tight font-bold tracking-[-0.02em] text-ink lg:text-[23px] lg:tracking-[-0.03em]">{{ $member['name'] }}</h3>
                             <p class="text-xs font-bold tracking-[0.06em] text-orange uppercase lg:text-[11px]">{{ $member['role'] }}</p>
                             @if ($member['description'] ?? null)
-                                <p class="text-base leading-snug text-brown lg:text-[13.5px]">{{ $member['description'] }}</p>
+                                <div class="rich text-base leading-snug text-brown lg:text-[13.5px]">{!! md($member['description']) !!}</div>
                             @endif
                             @if ($member['statement'] ?? null)
                                 <p class="text-base leading-snug font-bold text-orange lg:text-sm">{{ $member['statement'] }}</p>
@@ -304,7 +310,12 @@
         {{-- FAQ --}}
         <section id="faq" class="bg-cream-btn py-16 lg:py-[100px]">
             <div class="container-x flex flex-col gap-6 lg:flex-row lg:gap-[60px]">
-                <h2 class="heading lg:w-[150px] lg:shrink-0">{{ ml_setting('faq.title') }}</h2>
+                <div @class(['lg:shrink-0', ml_setting('faq.text') ? 'lg:w-[300px]' : 'lg:w-[150px]'])>
+                    <h2 class="heading">{{ ml_setting('faq.title') }}</h2>
+                    @if (ml_setting('faq.text'))
+                        <div class="lead rich mt-2.5">{!! md(ml_setting('faq.text')) !!}</div>
+                    @endif
+                </div>
                 <div class="flex-1 lg:max-w-[805px]">
                     @foreach (ml_setting('faq.items', []) as $faq)
                         <details class="group border-b border-line py-5 lg:py-[22px]" @if ($loop->first) open @endif>
@@ -329,11 +340,25 @@
                     <div class="lead mt-2.5 lg:mt-3 lg:text-[19px] lg:leading-normal rich">{!! md(ml_setting('contact.text')) !!}</div>
                 </div>
 
-                <div class="flex-1 rounded-[20px] bg-cream-btn p-5 lg:max-w-[635px] lg:rounded-[17px] lg:p-9">
-                    @if (session('contact_sent'))
-                        <p class="rounded-[10px] bg-white p-5 font-ui text-base text-brown" role="status">{{ ml_setting('contact.success') }}</p>
-                    @else
-                        <form method="POST" action="{{ route('contact.send') }}" class="grid gap-5 font-ui sm:grid-cols-2 sm:gap-x-4">
+                <div x-data="{
+                        sent: @js((bool) session('contact_sent')),
+                        sending: false,
+                        errors: {},
+                        async submit(form) {
+                            this.sending = true;
+                            this.errors = {};
+                            try {
+                                const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+                                if (res.ok) this.sent = true;
+                                else if (res.status === 422) this.errors = (await res.json()).errors ?? {};
+                                else form.submit();
+                            } catch { form.submit(); }
+                            this.sending = false;
+                        },
+                    }" class="flex-1 rounded-[20px] bg-cream-btn p-5 lg:max-w-[635px] lg:rounded-[17px] lg:p-9">
+                    <p x-show="sent" @unless (session('contact_sent')) x-cloak @endunless class="rounded-[10px] bg-white p-5 font-ui text-base text-brown" role="status">{{ ml_setting('contact.success') }}</p>
+                    @unless (session('contact_sent'))
+                        <form x-show="!sent" method="POST" action="{{ route('contact.send') }}" @submit.prevent="submit($el)" class="grid gap-5 font-ui sm:grid-cols-2 sm:gap-x-4">
                             @csrf
                             <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
 
@@ -342,6 +367,7 @@
                                     <span class="text-[15px] font-bold text-brown">{{ ml_setting("contact.{$field}_label") }}</span>
                                     <input type="{{ $type }}" name="{{ $field }}" value="{{ old($field) }}" autocomplete="{{ $autocomplete }}" placeholder="{{ ml_setting("contact.{$field}_placeholder") }}" @required($field !== 'phone') class="field">
                                     @error($field, 'contact') <span class="text-sm text-red-700">{{ $message }}</span> @enderror
+                                    <span x-show="errors.{{ $field }}" x-text="errors.{{ $field }}?.[0]" x-cloak class="text-sm text-red-700"></span>
                                 </label>
                             @endforeach
 
@@ -354,12 +380,14 @@
                                     @endforeach
                                 </select>
                                 @error('subject', 'contact') <span class="text-sm text-red-700">{{ $message }}</span> @enderror
+                                <span x-show="errors.subject" x-text="errors.subject?.[0]" x-cloak class="text-sm text-red-700"></span>
                             </label>
 
                             <label class="flex flex-col gap-[7px] sm:col-span-2">
                                 <span class="text-[15px] font-bold text-brown">{{ ml_setting('contact.message_label') }}</span>
                                 <textarea name="message" rows="5" required placeholder="{{ ml_setting('contact.message_placeholder') }}" class="field h-[150px] resize-y py-3">{{ old('message') }}</textarea>
                                 @error('message', 'contact') <span class="text-sm text-red-700">{{ $message }}</span> @enderror
+                                <span x-show="errors.message" x-text="errors.message?.[0]" x-cloak class="text-sm text-red-700"></span>
                             </label>
 
                             <label class="flex items-start gap-2.5 sm:col-span-2">
@@ -367,12 +395,13 @@
                                 <span class="text-[15px] leading-snug text-brown">{{ ml_setting('contact.consent') }}</span>
                             </label>
                             @error('consent', 'contact') <span class="text-sm text-red-700 sm:col-span-2">{{ $message }}</span> @enderror
+                            <span x-show="errors.consent" x-text="errors.consent?.[0]" x-cloak class="text-sm text-red-700 sm:col-span-2"></span>
 
                             <div class="sm:col-span-2">
-                                <button type="submit" class="btn btn-primary w-full sm:w-[211px]">{{ ml_setting('contact.submit') }}</button>
+                                <button type="submit" :disabled="sending" :class="sending && 'opacity-60'" class="btn btn-primary w-full sm:w-[211px]">{{ ml_setting('contact.submit') }}</button>
                             </div>
                         </form>
-                    @endif
+                    @endunless
                 </div>
             </div>
         </section>

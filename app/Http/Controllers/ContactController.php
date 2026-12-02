@@ -14,7 +14,7 @@ class ContactController extends Controller
     {
         // Honeypot: real visitors never see the "website" field.
         if (filled($request->input('website'))) {
-            return redirect(url('/').'#kontakt');
+            return $request->expectsJson() ? response()->json(['ok' => true]) : redirect(url('/').'#kontakt');
         }
 
         $data = $request->validateWithBag('contact', [
@@ -46,6 +46,10 @@ class ContactController extends Controller
             );
         } catch (Throwable $e) {
             report($e);
+        }
+
+        if ($request->expectsJson()) {
+            return response()->json(['ok' => true]);
         }
 
         return redirect(url('/').'#kontakt')->with('contact_sent', true);
