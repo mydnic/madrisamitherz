@@ -138,7 +138,9 @@
                         @if ($item['icon'] ?? null)
                             <span class="icon-badge mt-3.5 lg:mt-[22px]"><img src="{{ $icon($item['icon']) }}" alt="" class="size-6 lg:size-[17px]"></span>
                         @endif
-                        <div class="rich mt-3.5 font-ui text-[17px] leading-normal text-brown lg:mt-2.5 lg:font-sans lg:text-base lg:leading-[1.35]">{!! md($item['text']) !!}</div>
+                        @if ($item['text'] ?? null)
+                            <div class="rich mt-3.5 font-ui text-[17px] leading-normal text-brown lg:mt-2.5 lg:font-sans lg:text-base lg:leading-[1.35]">{!! md($item['text']) !!}</div>
+                        @endif
                     </div>
                 @endforeach
             </div>
@@ -213,8 +215,10 @@
             <ul class="mx-auto mt-6 grid max-w-[1280px] grid-cols-2 gap-x-3.5 gap-y-6 px-5 sm:px-10 md:grid-cols-4 lg:mt-[10px] lg:gap-x-[27px] lg:px-[119px]">
                 @foreach (ml_setting('projects.items', []) as $project)
                     <li class="text-center">
-                        <img src="{{ img_url($project['image'] ?? null, 'project-summerdream.webp') }}" alt="{{ $project['title'] }}" loading="lazy" class="photo aspect-[168/360] w-full lg:aspect-[245/365]">
-                        <h3 class="mt-3.5 font-ui text-sm font-bold tracking-[0.06em] text-ink uppercase lg:mt-[18px] lg:text-[14.5px] lg:tracking-[0.04em] lg:text-brown">{{ $project['title'] }}</h3>
+                        <img src="{{ img_url($project['image'] ?? null, 'project-summerdream.webp') }}" alt="{{ $project['title'] ?? '' }}" loading="lazy" class="photo aspect-[168/360] w-full lg:aspect-[245/365]">
+                        @if ($project['title'] ?? null)
+                            <h3 class="mt-3.5 font-ui text-sm font-bold tracking-[0.06em] text-ink uppercase lg:mt-[18px] lg:text-[14.5px] lg:tracking-[0.04em] lg:text-brown">{{ $project['title'] }}</h3>
+                        @endif
                     </li>
                 @endforeach
             </ul>

@@ -178,7 +178,7 @@ class LandingPage extends BaseSettings
                 ->schema([
                     ...$section('activities'),
                     Repeater::make($key('activities.items'))
-                        ->schema([$image('image', 'activities'), $icon(), $md('text')->required()])
+                        ->schema([$image('image', 'activities'), $icon(), $md('text')])
                         ->reorderable()
                         ->columns(3),
                 ]),
@@ -231,7 +231,7 @@ class LandingPage extends BaseSettings
                     TextInput::make($key('projects.cta_label'))->label('Button'),
                     TextInput::make($key('projects.cta_url'))->label('Button-Link')->url()->helperText('Leer lassen, um den Button auszublenden.'),
                     Repeater::make($key('projects.items'))
-                        ->schema([TextInput::make('title')->required(), $image('image', 'projects')])
+                        ->schema([TextInput::make('title'), $image('image', 'projects')])
                         ->itemLabel(fn (array $state): ?string => $state['title'] ?? null)
                         ->collapsible()
                         ->reorderable()
