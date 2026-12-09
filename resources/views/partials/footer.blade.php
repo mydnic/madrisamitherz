@@ -2,10 +2,11 @@
     $home = url('/');
     $links = [
         '#top' => ml_setting('header.nav.home'),
+        '#angebot' => ml_setting('header.nav.families'),
+        '#aktuell' => ml_setting('header.nav.current'),
         '#projekte' => ml_setting('header.nav.projects'),
-        '#aktuell' => ml_setting('header.nav.support'),
         '#ueber-uns' => ml_setting('header.nav.about'),
-        '#spenden' => ml_setting('header.nav.donate'),
+        '#spenden' => ml_setting('header.cta'),
         '#faq' => ml_setting('header.nav.faq'),
         '#kontakt' => ml_setting('header.nav.contact'),
     ];

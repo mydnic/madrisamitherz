@@ -93,7 +93,36 @@
                         <p class="font-ui text-base leading-relaxed">{{ ml_setting('donation.unavailable_text') }}</p>
                         <a href="#kontakt" class="btn btn-primary mt-6 w-full">{{ ml_setting('header.nav.contact') }}</a>
                     @endif
+
+                    @if ($qr = ml_setting('donation.qr_image'))
+                        <details class="group mt-5 border-t border-line pt-5">
+                            <summary class="flex cursor-pointer list-none items-center justify-between gap-5 [&::-webkit-details-marker]:hidden">
+                                <span class="text-[17px] leading-tight font-bold tracking-[-0.02em] text-ink lg:text-xl">{{ ml_setting('donation.qr_title') }}</span>
+                                <img src="{{ asset('images/icons/plus.svg') }}" alt="" class="size-8 shrink-0 group-open:hidden">
+                                <img src="{{ asset('images/icons/minus.svg') }}" alt="" class="hidden size-8 shrink-0 group-open:block">
+                            </summary>
+                            <img src="{{ Storage::disk('public')->url($qr) }}" alt="{{ ml_setting('donation.qr_title') }}" loading="lazy" class="mx-auto mt-4 w-full max-w-[260px]">
+                        </details>
+                    @endif
                 </div>
+            </div>
+        </section>
+
+        {{-- Offer for families --}}
+        <section id="angebot" class="bg-cream-btn py-16 lg:bg-cream lg:py-[120px]">
+            <div class="container-x grid items-center gap-8 lg:grid-cols-[1fr_420px] lg:gap-[60px]">
+                <div>
+                    <p class="eyebrow">{{ ml_setting('families.eyebrow') }}</p>
+                    <h2 class="heading mt-2.5 lg:mt-0">{{ ml_setting('families.title') }}</h2>
+                    @if (ml_setting('families.subtitle'))
+                        <p class="mt-2.5 font-ui text-xl leading-snug font-bold text-orange lg:font-sans lg:text-2xl">{{ ml_setting('families.subtitle') }}</p>
+                    @endif
+                    <div class="lead rich mt-4 lg:mt-6">{!! md(ml_setting('families.text')) !!}</div>
+                    <a href="#kontakt-formular" class="btn btn-primary mt-6 lg:mt-8 lg:w-[177px]">{{ ml_setting('families.cta') }}</a>
+                </div>
+                @if ($familiesImage = ml_setting('families.image'))
+                    <img src="{{ Storage::disk('public')->url($familiesImage) }}" alt="" loading="lazy" class="photo aspect-[4/3] w-full lg:aspect-[420/460]">
+                @endif
             </div>
         </section>
 
@@ -106,7 +135,9 @@
                 @foreach (ml_setting('activities.items', []) as $item)
                     <div>
                         <img src="{{ img_url($item['image'] ?? null, 'activity-website.webp') }}" alt="" loading="lazy" class="photo aspect-[350/240] w-full lg:aspect-[303/298]">
-                        <span class="icon-badge mt-3.5 lg:mt-[22px]"><img src="{{ $icon($item['icon'] ?? null) }}" alt="" class="size-6 lg:size-[17px]"></span>
+                        @if ($item['icon'] ?? null)
+                            <span class="icon-badge mt-3.5 lg:mt-[22px]"><img src="{{ $icon($item['icon']) }}" alt="" class="size-6 lg:size-[17px]"></span>
+                        @endif
                         <div class="rich mt-3.5 font-ui text-[17px] leading-normal text-brown lg:mt-2.5 lg:font-sans lg:text-base lg:leading-[1.35]">{!! md($item['text']) !!}</div>
                     </div>
                 @endforeach
@@ -176,7 +207,7 @@
                 <p class="eyebrow">{{ ml_setting('projects.eyebrow') }}</p>
                 <h2 class="heading mt-2.5 lg:mt-0 lg:max-w-[443px]">{{ ml_setting('projects.title') }}</h2>
                 @if (ml_setting('projects.text'))
-                    <div class="lead rich mt-2.5 lg:max-w-[546px]">{!! md(ml_setting('projects.text')) !!}</div>
+                    <div class="lead rich mt-2.5 lg:max-w-[900px]">{!! md(ml_setting('projects.text')) !!}</div>
                 @endif
             </div>
             <ul class="mx-auto mt-6 grid max-w-[1280px] grid-cols-2 gap-x-3.5 gap-y-6 px-5 sm:px-10 md:grid-cols-4 lg:mt-[10px] lg:gap-x-[27px] lg:px-[119px]">
@@ -199,18 +230,22 @@
             <div class="container-x">
                 <div class="flex flex-col gap-6 lg:flex-row lg:justify-between">
                     <img src="{{ asset('images/logo-big.webp') }}" alt="Madrisa mit Herz Stiftung" width="232" height="220" loading="lazy" class="mx-auto h-auto w-[220px] shrink-0 self-center lg:order-2 lg:mx-0 lg:w-[232px] lg:self-start">
-                    <div class="lg:order-1">
+                    <div class="lg:order-1 lg:max-w-[740px]">
                         <p class="eyebrow">{{ ml_setting('about.eyebrow') }}</p>
                         <h2 class="heading mt-2.5 lg:mt-0 lg:max-w-[589px]">{{ ml_setting('about.title') }}</h2>
-                        <div class="lead rich mt-2.5 lg:mt-1.5 lg:max-w-[546px]">{!! md(ml_setting('about.text')) !!}</div>
+                        <div class="lead rich mt-2.5 lg:mt-1.5">{!! md(ml_setting('about.text')) !!}</div>
                     </div>
                 </div>
                 <div class="mt-8 grid gap-9 sm:grid-cols-2 lg:mt-[10px] lg:grid-cols-4 lg:gap-5">
                     @foreach (ml_setting('about.purposes', []) as $purpose)
                         <div>
                             <img src="{{ img_url($purpose['image'] ?? null, 'purpose-infrastruktur.webp') }}" alt="" loading="lazy" class="photo aspect-[350/240] w-full lg:aspect-[237/235]">
-                            <span class="icon-badge mt-3.5 lg:mt-[22px]"><img src="{{ $icon($purpose['icon'] ?? null) }}" alt="" class="size-6 lg:size-[17px]"></span>
-                            <div class="rich mt-3.5 font-ui text-[17px] leading-normal text-brown lg:mt-2.5 lg:font-sans lg:text-base lg:leading-[1.35]">{!! md($purpose['text']) !!}</div>
+                            @if ($purpose['icon'] ?? null)
+                                <span class="icon-badge mt-3.5 lg:mt-[22px]"><img src="{{ $icon($purpose['icon']) }}" alt="" class="size-6 lg:size-[17px]"></span>
+                            @endif
+                            @if ($purpose['text'] ?? null)
+                                <div class="rich mt-3.5 font-ui text-[17px] leading-normal text-brown lg:mt-2.5 lg:font-sans lg:text-base lg:leading-[1.35]">{!! md($purpose['text']) !!}</div>
+                            @endif
                         </div>
                     @endforeach
                 </div>
@@ -332,7 +367,7 @@
                     <div class="lead mt-2.5 lg:mt-3 lg:text-[19px] lg:leading-normal rich">{!! md(ml_setting('contact.text')) !!}</div>
                 </div>
 
-                <div x-data="{
+                <div id="kontakt-formular" x-data="{
                         sent: @js((bool) session('contact_sent')),
                         sending: false,
                         errors: {},

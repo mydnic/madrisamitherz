@@ -4,9 +4,9 @@ namespace App\Filament\Pages;
 
 use App\Support\SiteContent;
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\Repeater;
-use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -95,9 +95,9 @@ class LandingPage extends BaseSettings
 
     public function getTabs(string $locale): array
     {
-        $key = fn (string $name): string => $locale . '.' . $name;
+        $key = fn (string $name): string => $locale.'.'.$name;
         $image = fn (string $name, string $dir) => FileUpload::make($name)->image()->disk('public')->directory($dir);
-        $icon = fn () => Select::make('icon')->options(SiteContent::ICONS)->required();
+        $icon = fn () => Select::make('icon')->options(SiteContent::ICONS);
         // Bold + lists toolbar, so the client can format without knowing Markdown.
         $md = fn (string $name) => MarkdownEditor::make($name)->toolbarButtons([['bold', 'italic', 'link'], ['bulletList', 'orderedList'], ['undo', 'redo']]);
         $section = fn (string $prefix) => [
@@ -117,10 +117,10 @@ class LandingPage extends BaseSettings
                         ->email()
                         ->helperText('Empfänger des Kontaktformulars.'),
                     TextInput::make($key('header.nav.home'))->label('Nav: Home'),
+                    TextInput::make($key('header.nav.families'))->label('Nav: Angebot für Familien'),
+                    TextInput::make($key('header.nav.current'))->label('Nav: Aktuell'),
                     TextInput::make($key('header.nav.projects'))->label('Nav: Projekte'),
-                    TextInput::make($key('header.nav.support'))->label('Nav: Unterstützung erhalten'),
                     TextInput::make($key('header.nav.about'))->label('Nav: Über uns'),
-                    TextInput::make($key('header.nav.donate'))->label('Nav: Spenden'),
                     TextInput::make($key('header.nav.faq'))->label('Footer: FAQ'),
                     TextInput::make($key('header.nav.contact'))->label('Footer: Kontakt'),
                     TextInput::make($key('header.cta'))->label('Header-Button'),
@@ -162,6 +162,16 @@ class LandingPage extends BaseSettings
                         ->rows(2)
                         ->helperText('Wird angezeigt, solange das Spendenformular nicht öffentlich ist.'),
                     TextInput::make($key('donation.preview_notice'))->helperText('Hinweis für Admins in der Vorschau.'),
+                    TextInput::make($key('donation.qr_title'))->label('QR-Code: Titel')->helperText('Aufklappbar unter dem Spendenformular.'),
+                    $image($key('donation.qr_image'), 'donation')->label('QR-Code (Einzahlungsschein)'),
+                ]),
+
+            Tabs\Tab::make('Angebot für Familien')
+                ->schema([
+                    ...$section('families'),
+                    TextInput::make($key('families.subtitle'))->label('Untertitel'),
+                    TextInput::make($key('families.cta'))->label('Button (führt zum Kontaktformular)'),
+                    $image($key('families.image'), 'families'),
                 ]),
 
             Tabs\Tab::make('Aktuell')
@@ -233,7 +243,7 @@ class LandingPage extends BaseSettings
                     ...$section('about'),
                     Repeater::make($key('about.purposes'))
                         ->label('Zweck')
-                        ->schema([$image('image', 'about'), $icon(), $md('text')->required()])
+                        ->schema([$image('image', 'about'), $icon(), $md('text')])
                         ->reorderable()
                         ->columns(3),
                     TextInput::make($key('about.nonprofit'))->label('Hinweis gemeinnützig'),

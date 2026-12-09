@@ -46,10 +46,10 @@ class SiteContent
 
             // Header & footer
             'header.nav.home' => 'Home',
+            'header.nav.families' => 'Angebot für Familien',
+            'header.nav.current' => 'Aktuell',
             'header.nav.projects' => 'Projekte',
-            'header.nav.support' => 'Unterstützung erhalten',
             'header.nav.about' => 'Über uns',
-            'header.nav.donate' => 'Spenden',
             'header.nav.faq' => 'FAQ',
             'header.nav.contact' => 'Kontakt',
             'header.cta' => 'Jetzt spenden',
@@ -83,6 +83,16 @@ class SiteContent
             'donation.title' => 'Hier kannst du spenden!',
             'donation.unavailable_text' => 'Online-Spenden sind in Kürze hier möglich. Bis dahin kontaktiere uns gerne direkt.',
             'donation.preview_notice' => 'Vorschau – das Spendenformular ist noch nicht öffentlich sichtbar.',
+            'donation.qr_title' => 'QR-Code für Banküberweisung',
+            'donation.qr_image' => 'defaults/qr-einzahlung.png',
+
+            // Offer for families
+            'families.eyebrow' => 'ANGEBOT FÜR FAMILIEN',
+            'families.title' => 'Ihr Tag auf Madrisa',
+            'families.subtitle' => 'Mit Ihrer Familie, Schule oder Institution',
+            'families.text' => "Möchten Sie mit dem Dualski die Piste hinunterfahren, beim Skiunterricht erste Schwünge wagen oder die Bergwege mit dem geländegängigen Rollstuhl JST erkunden?\n\nSchreiben Sie uns, was Sie vorhaben und welches Datum Sie sich wünschen. Wir melden uns bei Ihnen und besprechen gemeinsam die nächsten Schritte. Auch, wie die Stiftung Madrisa mit Herz Sie dabei unterstützen könnte.",
+            'families.cta' => 'Kontakt',
+            'families.image' => 'defaults/purpose-sport.webp',
 
             // Current activities
             'activities.eyebrow' => 'AKTUELL',
